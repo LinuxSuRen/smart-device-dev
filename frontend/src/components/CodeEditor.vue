@@ -9,6 +9,9 @@
         <option value="arduino:sam:arduino_due_x">Arduino Due</option>
         <option value="arduino:samd:arduino_zero_native">Arduino Zero</option>
         <option value="esp32:esp32:esp32">ESP32</option>
+        <option value="esp8266:esp8266:nodemcuv2">ESP8266 NodeMCU 1.0</option>
+        <option value="esp8266:esp8266:d1_mini">ESP8266 LOLIN (WEMOS) D1 mini</option>
+        <option value="esp8266:esp8266:generic">ESP8266 Generic Module</option>
       </select>
       <select v-model="selectedExample" class="btn-select" @change="loadExample" ref="exampleSelect">
         <option value="">-- Load Example --</option>
@@ -112,7 +115,10 @@ export default {
           'Arduino Nano': 'arduino:avr:nano',
           'Arduino Leonardo': 'arduino:avr:leonardo',
           'Arduino Due': 'arduino:sam:arduino_due_x',
-          'Arduino Zero': 'arduino:samd:arduino_zero_native'
+          'Arduino Zero': 'arduino:samd:arduino_zero_native',
+          'NodeMCU (ESP8266)': 'esp8266:esp8266:nodemcuv2',
+          'LOLIN D1 mini (ESP8266)': 'esp8266:esp8266:d1_mini',
+          'ESP8266': 'esp8266:esp8266:generic'
         }
         this.boardFqbn = map[board.board_name] || this.boardFqbn
       }
