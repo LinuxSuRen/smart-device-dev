@@ -20,8 +20,6 @@ def get_board_info(vid: int, pid: int) -> Optional[dict]:
         (0x2341, 0x005E): {"name": "Arduino Due", "mcu": "ATSAM3X8E"},
         (0x2341, 0x804D): {"name": "Arduino Zero", "mcu": "SAMD21G18A"},
         (0x2341, 0x0241): {"name": "Arduino Uno WiFi Rev2", "mcu": "ATmega4809"},
-        (0x10C4, 0xEA60): {"name": "ESP32 (CP210x)", "mcu": "ESP32"},
-        (0x1A86, 0x7523): {"name": "Arduino (CH340)", "mcu": "ATmega328P/32U4"},
         (0x1A86, 0x55D4): {"name": "USB Serial (CH340K)", "mcu": "Unknown"},
         (0x0403, 0x6001): {"name": "FTDI FT232R", "mcu": "Unknown"},
         (0x0403, 0x6015): {"name": "FTDI FT231X", "mcu": "Unknown"},
@@ -62,9 +60,20 @@ def detect_boards() -> list[dict]:
 
         if not info["board_name"]:
             desc_lower = (port.description or "").lower()
-            if "arduino" in desc_lower:
+            if "nodemcu" in desc_lower:
+                info["board_name"] = "NodeMCU (ESP8266)"
+                info["mcu"] = "ESP8266"
+            elif "d1 mini" in desc_lower:
+                info["board_name"] = "LOLIN D1 mini (ESP8266)"
+                info["mcu"] = "ESP8266"
+            elif "esp8266" in desc_lower:
+                info["board_name"] = "ESP8266"
+                info["mcu"] = "ESP8266"
+            elif "arduino" in desc_lower:
                 info["board_name"] = port.description
             elif "cp210" in desc_lower or "ch340" in desc_lower:
+                info["board_name"] = "USB Serial Device"
+            elif port.vid is not None and port.pid is not None:
                 info["board_name"] = "USB Serial Device"
 
         boards.append(info)
